@@ -1,45 +1,44 @@
-﻿name: Build and Release Windows Installer
+name: Build and Release Windows Installer
 
 on:
-push:
-  tags:
-    - 'v*'
+  push:
+    tags:
+      - 'v*'
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-publish-tauri:
-  runs-on: windows-latest
-  steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+  publish-tauri:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
 
-    - name: Install Rust stable
-      uses: dtolnay/rust-toolchain@stable
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
 
-    - name: Rust cache
-      uses: swatinem/rust-cache@v2
-      with:
-        workspaces: './src-tauri -> target'
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
 
-    - name: Install frontend dependencies
-      run: npm install --legacy-peer-deps
+      - name: Install frontend dependencies
+        run: npm install --legacy-peer-deps
 
-    - name: Build and release Tauri app
-      uses: tauri-apps/tauri-action@v0
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        tagName: ${{ github.ref_name }}
-        releaseName: 'EcoMaster Microeconomics Tutor ${{ github.ref_name }}'
-        releaseBody: 'Windows desktop installer for EcoMaster Microeconomics Assignment 3 Tutor.'
-        releaseDraft: false
-        prerelease: false
-
+      - name: Build and release Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'EcoMaster Microeconomics Tutor ${{ github.ref_name }}'
+          releaseBody: 'Windows desktop installer for EcoMaster Microeconomics Assignment 3 Tutor.'
+          releaseDraft: false
+          prerelease: false
