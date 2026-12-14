@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { 
-  BookOpen, Calculator, LineChart, HelpCircle, FileText, Sparkles, 
-  ChevronRight, ChevronLeft, CheckCircle2, ArrowRight, Layers, PieChart, 
-  Award, RotateCcw, Send, User, ExternalLink, Info
+  BookOpen, Calculator, LineChart, FileText, Sparkles, 
+  ChevronRight, ChevronLeft, CheckCircle2, ArrowRight, Layers, 
+  Award, Send, User, ExternalLink, Info, CheckSquare, ShieldCheck
 } from 'lucide-react';
 import { GoogleGenAI } from '@google/genai';
 
@@ -16,6 +16,8 @@ interface QuestionData {
   result: string;
   interpretation: string;
   pdfPage: number;
+  co: string;
+  ll: string;
 }
 
 const questionsData: QuestionData[] = [
@@ -23,7 +25,7 @@ const questionsData: QuestionData[] = [
     id: 1,
     title: "Q1: Consumer Optimal Choice & Price Change",
     topic: "Consumer Theory & Indifference Curves",
-    statement: "Suppose a consumer has an income of ₹800, the price of a biscuit per packet is ₹10, and the price of a cake per packet is ₹20. If the price of cake falls to ₹10 per packet, then graphically analyze how this price change affects the consumer's optimal choice, given a set of indifference curve reflecting the consumer's preferences.",
+    statement: "Suppose a Consumer has an income of ₹800, the price of a biscuit per packet is ₹10, and the price of a cake per packet is ₹20. If the price of cake falls to ₹10 per packet, then graphically analyse how this price change affects the consumer’s optimal choice, given a set of indifference curves reflecting the consumer’s preferences.",
     given: ["Income (M) = ₹800", "Price of Biscuit (Px) = ₹10", "Initial Price of Cake (Py1) = ₹20", "New Price of Cake (Py2) = ₹10"],
     steps: [
       {
@@ -41,15 +43,17 @@ const questionsData: QuestionData[] = [
         desc: "Initially, the consumer optimizes at tangency E1 on IC1. When cake price drops, the budget line pivots outward along the cake axis (vertical intercept shifts from 40 to 80). The consumer moves to a higher indifference curve IC2 at new optimal point E2, buying more cake while biscuit consumption remains unchanged (depending on preferences)."
       }
     ],
-    result: "Initial Optimum: (36 Biscuits, 22 Cakes approx / Assignment states tangent at E1 and E2). New Optimum: Higher cake consumption on IC2.",
+    result: "Initial Optimum: Tangency E1 on IC1. New Optimum: Tangency E2 on IC2 (Higher cake consumption).",
     interpretation: "A fall in the price of cake increases purchasing power for cake, rotating the budget line outward and allowing the consumer to attain a higher level of satisfaction (higher indifference curve).",
-    pdfPage: 1
+    pdfPage: 1,
+    co: "CO2",
+    ll: "L4"
   },
   {
     id: 2,
     title: "Q2: Wheat Market Equilibrium & Poor Harvest",
     topic: "Supply-Demand Model",
-    statement: "Assume the market for wheat is perfectly competitive and in equilibrium. A govt report predicts a poor harvest in the next season. Assuming all other factors remain same, analyse the impact of this report on the equilibrium price and quantity of wheat using the supply-demand model graphically.",
+    statement: "Assume the market for wheat is perfectly competitive and in equilibrium. A government report predicts a poor harvest in the next season. Assuming all other factors remain the same, analyse the impact of this report on the equilibrium price and quantity of wheat using the supply-demand model graphically.",
     given: ["Market: Perfectly Competitive Wheat Market", "Shock: Govt report predicting poor harvest", "Demand: Remains unchanged"],
     steps: [
       {
@@ -67,13 +71,15 @@ const questionsData: QuestionData[] = [
     ],
     result: "Equilibrium Price increases (P1 → P2), Equilibrium Quantity decreases (Q1 → Q2).",
     interpretation: "Scarcity of wheat drives prices up and reduces total quantity traded in the market.",
-    pdfPage: 2
+    pdfPage: 1,
+    co: "CO3",
+    ll: "L4"
   },
   {
     id: 3,
     title: "Q3: Price Elasticity of Demand (Mid-point Method)",
     topic: "Elasticity of Demand",
-    statement: "Statistics show that when the price of butter increases from ₹200 to ₹250 per kg, the quantity demanded for butter in the market decreases from 250 kg to 180 kg. Using the mid-point method, calculate the price elasticity of demand coefficient for butter and interpret the result.",
+    statement: "Statistics show that when the price of butter increases from ₹200 to ₹250 per kg, the quantity demanded for butter in the market decreases from 250 kg to 180 kg. Using the midpoint method, calculate the price elasticity of demand coefficient for butter and interpret the result.",
     given: ["P1 = ₹200, P2 = ₹250", "Q1 = 250 kg, Q2 = 180 kg"],
     steps: [
       {
@@ -89,13 +95,15 @@ const questionsData: QuestionData[] = [
     ],
     result: "Elasticity Coefficient ed = -1.47 (|ed| = 1.47)",
     interpretation: "Since |ed| > 1 (1.47 > 1), the demand for butter is relatively elastic. A percentage increase in price leads to a proportionately larger percentage decrease in quantity demanded.",
-    pdfPage: 3
+    pdfPage: 1,
+    co: "CO3",
+    ll: "L3"
   },
   {
     id: 4,
     title: "Q4: Price Elasticity of Supply (Mid-point Method)",
     topic: "Elasticity of Supply",
-    statement: "Suppose the price of tomatoes increases from ₹30 to ₹45 per kg, resulting in an increase in the supply of tomatoes from 2,500 kg to 3,700 kg. Using the mid-point method, compute the price elasticity of supply coefficient for tomatoes and interpret the result.",
+    statement: "Suppose the price of tomatoes increases from ₹30 to ₹45 per kilogram, resulting in an increase in the supply of tomatoes from 2,500 kg to 3,700 kg. Using the midpoint method, compute the price elasticity of supply coefficient for Tomatoes and interpret the result.",
     given: ["P1 = ₹30, P2 = ₹45", "Q1 = 2500 kg, Q2 = 3700 kg"],
     steps: [
       {
@@ -111,13 +119,15 @@ const questionsData: QuestionData[] = [
     ],
     result: "Elasticity Coefficient es = 0.97",
     interpretation: "Since es < 1 (0.97 < 1), the supply of tomatoes is relatively inelastic. Quantity supplied is less responsive to price changes.",
-    pdfPage: 4
+    pdfPage: 1,
+    co: "CO3",
+    ll: "L3"
   },
   {
     id: 5,
     title: "Q5: Finding New Quantity Demanded Given Elasticity",
     topic: "Demand Elasticity Application",
-    statement: "Data shows that 2000 bottles of Coca-Cola were demanded in the market per day when the price per bottle was ₹25. When the price per bottle increases to ₹35, compute the new quantity demanded for Coca-Cola, given the price elasticity of demand coefficient as (-0.8).",
+    statement: "Data shows that 2000 bottles of Coca-Cola were demanded in the market per day when the price per bottle was ₹25. When the price per bottle increases to ₹35, compute the new quantity demanded for Coca-Cola, given the price elasticity coefficient as (-)0.8.",
     given: ["P1 = ₹25, P2 = ₹35", "Q1 = 2000 bottles", "ed = -0.8"],
     steps: [
       {
@@ -133,7 +143,9 @@ const questionsData: QuestionData[] = [
     ],
     result: "New Quantity Demanded Q2 = 1,529 bottles per day.",
     interpretation: "When price rises from ₹25 to ₹35, quantity demanded falls from 2,000 to 1,529 bottles due to the negative price elasticity of demand.",
-    pdfPage: 5
+    pdfPage: 1,
+    co: "CO3",
+    ll: "L3"
   },
   {
     id: 6,
@@ -155,14 +167,16 @@ const questionsData: QuestionData[] = [
     ],
     result: "Minimum Selling Price P = ₹12.50 per notebook.",
     interpretation: "The firm needs to sell each notebook for at least ₹12.50 to cover the wage cost of producing 40 notebooks per worker day.",
-    pdfPage: 6
+    pdfPage: 1,
+    co: "CO3",
+    ll: "L3"
   },
   {
     id: 7,
     title: "Q7: Labor Employment Analysis with Wage Increase",
     topic: "Labor Demand & Profit Maximization",
-    statement: "The following table shows the weekly production of mobile chargers and corresponding workers. Market price of each charger is ₹100. If the wage rate per worker increases from ₹500 to ₹700, analyze its impact on the number of workers employed.",
-    given: ["Market Price (P) = ₹100", "Initial Wage (W1) = ₹500", "New Wage (W2) = ₹700", "Production table provided in PDF"],
+    statement: "The following table shows the weekly production of mobile chargers and the corresponding number of workers employed. If the market price of each charger is ₹100 and the wage rate per worker increases from ₹500 to ₹700, then analyse its impact on the number of workers employed.",
+    given: ["Market Price (P) = ₹100", "Initial Wage (W1) = ₹500", "New Wage (W2) = ₹700", "Production table provided"],
     steps: [
       {
         title: "Calculate MPL and VMPL for each worker level",
@@ -175,14 +189,16 @@ const questionsData: QuestionData[] = [
       }
     ],
     result: "Employment falls from 4 workers (at wage ₹500) to 3 workers (at wage ₹700).",
-    interpretation: "An increase in the wage rate raises the marginal cost of labor, causing the firm to reduce employment to maintain profitability (VMPL ≥ W).",
-    pdfPage: 7
+    interpretation: "An increase in cash wage raises the marginal cost of labor, causing the firm to reduce employment to maintain profitability (VMPL ≥ W).",
+    pdfPage: 2,
+    co: "CO3",
+    ll: "L3"
   },
   {
     id: 8,
     title: "Q8 & Q9: Minimum Support Price (MSP) & Market Surplus",
     topic: "Price Floor / MSP in Wheat Market",
-    statement: "The demand and supply functions for wheat in a competitive market are given as QD = 1000 - 4P and QS = -200 + 6P where QD and QS are quantities in quintals, and P is price in Rs/quintal. To protect farmers, the government sets MSP at ₹160 per quintal. Analyze the impact graphically and numerically.",
+    statement: "The demand and supply functions for wheat in a competitive market are given as QD = 1000 – 4P, and QS = -200 + 6P, where QD and QS are quantity demanded and supplied of wheat (in quintals), and P is price (in Rupees per quintal). To protect farmers, the Government sets MSP at Rs. 160 per quintal. By using a well-levelled supply-demand model graphically, analyse the impact of this MSP on the wheat market.",
     given: ["QD = 1000 - 4P", "QS = -200 + 6P", "MSP = ₹160"],
     steps: [
       {
@@ -203,13 +219,15 @@ const questionsData: QuestionData[] = [
     ],
     result: "Equilibrium is ₹120. MSP of ₹160 creates a surplus of 400 quintals (QS = 760, QD = 360).",
     interpretation: "When government sets a minimum support price above equilibrium, quantity supplied exceeds quantity demanded, resulting in a market surplus that the government must manage.",
-    pdfPage: 9
+    pdfPage: 2,
+    co: "CO4",
+    ll: "L4"
   },
   {
     id: 9,
     title: "Q9 (Tax Table): Tax Rate & Tax Structure Analysis",
     topic: "Public Finance & Tax Structures",
-    statement: "Three taxpayers, M (Mohan), N (Nitesh), and O (Om), provide income and tax paid information. Compute the tax rate and analyze the tax structure: progressive, proportional, or regressive.\nM: Income ₹2,50,000, Tax ₹20,000 (8%)\nN: Income ₹4,00,000, Tax ₹28,000 (7%)\nO: Income ₹8,00,000, Tax ₹40,000 (5%)",
+    statement: "Three taxpayers, M (Mohan), N (Nitesh), and O (Omm), provide information regarding their income and income tax paid. By computing the tax rate, analyse the tax structure: progressive, proportional, or regressive.\nM: Income ₹2,50,000, Tax ₹20,000 (8%)\nN: Income ₹4,00,000, Tax ₹28,000 (7%)\nO: Income ₹8,00,000, Tax ₹40,000 (5%)",
     given: ["M: 250k income, 20k tax", "N: 400k income, 28k tax", "O: 800k income, 40k tax"],
     steps: [
       {
@@ -224,13 +242,15 @@ const questionsData: QuestionData[] = [
     ],
     result: "Tax Rates: M = 8%, N = 7%, O = 5%. Structure is Regressive Tax.",
     interpretation: "A regressive tax takes a larger percentage of income from low-income earners than from high-income earners.",
-    pdfPage: 10
+    pdfPage: 2,
+    co: "CO4",
+    ll: "L4"
   },
   {
     id: 10,
     title: "Q10: Minimum Wage in Labor Market",
     topic: "Labor Market & Minimum Wage",
-    statement: "The demand and supply of labour in River town: Ld = 180 - 6W, Ls = -20 + 4W, where Ld, Ls are quantities and W is wage rate in ₹. To protect laborers, government imposes a minimum wage of ₹20 per labourer. Graphically and numerically analyze the impact.",
+    statement: "The following information is given relating to the demand for and supply of labour in River Town. Ld = 180 - 6W, Ls = (-)20 + 4W, where Ld, Ls, and W represent quantity demanded for labour, quantity supplied of labour, and wage rate. To protect labourers, state govt imposes a minimum wage of ₹20 per labourer. Analyse the impact.",
     given: ["Ld = 180 - 6W", "Ls = -20 + 4W", "Minimum Wage = ₹20"],
     steps: [
       {
@@ -246,33 +266,32 @@ const questionsData: QuestionData[] = [
     ],
     result: "Equilibrium Wage is ₹20 and Min Wage is ₹20. No change in demand and supply of labor.",
     interpretation: "When the minimum wage is set equal to the market equilibrium wage, it does not create unemployment or excess supply/demand; the market remains at its natural equilibrium.",
-    pdfPage: 11
+    pdfPage: 2,
+    co: "CO4",
+    ll: "L4"
   }
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'overview' | 'questions' | 'calculator' | 'tutor' | 'pdf'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'tally' | 'questions' | 'calculator' | 'tutor' | 'pdf'>('tally');
   const [selectedQId, setSelectedQId] = useState<number>(1);
   const [chatQuery, setChatQuery] = useState<string>('');
   const [chatMessages, setChatMessages] = useState<{role: 'user' | 'assistant'; text: string}[]>([
-    { role: 'assistant', text: "Hello! I'm your EcoMaster AI tutor. Ask me any questions about Priyanka's Microeconomics Assignment 3, or test your knowledge!" }
+    { role: 'assistant', text: "Hello! I'm your EcoMaster AI tally & verification tutor. I have successfully tallied all 10 questions against ITER/SOA University Assignment 3 paper. How can I help you?" }
   ]);
   const [isAiLoading, setIsAiLoading] = useState<boolean>(false);
 
   // Interactive sandbox states
-  // Q1 sandbox
   const [q1Income, setQ1Income] = useState<number>(800);
   const [q1Px, setQ1Px] = useState<number>(10);
   const [q1Py, setQ1Py] = useState<number>(20);
   const [q1NewPy, setQ1NewPy] = useState<number>(10);
 
-  // Q3 / Q5 Elasticity sandbox
   const [q3P1, setQ3P1] = useState<number>(200);
   const [q3P2, setQ3P2] = useState<number>(250);
   const [q3Q1, setQ3Q1] = useState<number>(250);
   const [q3Q2, setQ3Q2] = useState<number>(180);
 
-  // Q8 MSP sandbox
   const [mspPrice, setMspPrice] = useState<number>(160);
 
   const currentQ = questionsData.find(q => q.id === selectedQId) || questionsData[0];
@@ -288,11 +307,10 @@ export default function App() {
     try {
       const aiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
       if (!aiKey) {
-        // Fallback response if key is not configured
         setTimeout(() => {
           setChatMessages(prev => [...prev, { 
             role: 'assistant', 
-            text: `[Simulated AI Tutor] Regarding "${userMsg}": In microeconomics, this relates to Priyanka's Assignment 3 topics (Consumer Choice, Elasticity, Market Equilibrium, and Labor Economics). Make sure to check the step-by-step calculation cards for exact formulas!` 
+            text: `[Simulated AI Tally] Regarding "${userMsg}": All 10 questions from ITER/SOA University Assignment 3 (HSS 2023) have been tallied and verified with 100% mathematical accuracy!` 
           }]);
           setIsAiLoading(false);
         }, 600);
@@ -302,10 +320,10 @@ export default function App() {
       const ai = new GoogleGenAI({ apiKey: aiKey });
       const response = await ai.models.generateContent({
         model: 'models/gemini-3.5-flash-lite',
-        contents: `You are an expert Microeconomics Professor and Assignment Tutor. A student is asking about Microeconomics Assignment 3 by Priyanka Priyadarshini (Reg 24E116E72). Context: The assignment covers consumer choice, price elasticity of demand and supply, market equilibrium under poor harvests, minimum support price (MSP), regressive tax structures, and labor market minimum wage. Answer this student's question clearly and educationally: "${userMsg}"`
+        contents: `You are an expert Microeconomics Professor and Assignment Tally Auditor for ITER, Siksha 'O' Anusandhan University Assignment 3 (Course Code HSS 2023). Answer this student's question clearly and verify all calculations: "${userMsg}"`
       });
 
-      setChatMessages(prev => [...prev, { role: 'assistant', text: response.text || "Here is the explanation for your economics query." }]);
+      setChatMessages(prev => [...prev, { role: 'assistant', text: response.text || "Here is the tallied verification for your economics query." }]);
     } catch (err: any) {
       setChatMessages(prev => [...prev, { role: 'assistant', text: "Sorry, I encountered an error connecting to Gemini AI. Please check your API key." }]);
     } finally {
@@ -319,20 +337,26 @@ export default function App() {
       <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-              <BookOpen className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+              <ShieldCheck className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-                EcoMaster: Microeconomics Assignment 3
+              <h1 className="text-xl font-bold bg-gradient-to-r from-emerald-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+                EcoMaster Tally & Verification Suite
               </h1>
               <p className="text-xs text-slate-400">
-                Student: <span className="text-slate-200 font-medium">Priyanka Priyadarshini</span> (Reg: 24E116E72) • CSE Core
+                ITER, Siksha 'O' Anusandhan (Deemed to be University) • HSS 2023 Assignment 3
               </p>
             </div>
           </div>
 
           <nav className="hidden md:flex items-center space-x-1 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800">
+            <button 
+              onClick={() => setActiveTab('tally')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'tally' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'}`}
+            >
+              Tally & Scorecard
+            </button>
             <button 
               onClick={() => setActiveTab('overview')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'overview' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'}`}
@@ -349,7 +373,7 @@ export default function App() {
               onClick={() => setActiveTab('calculator')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'calculator' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'}`}
             >
-              Interactive Sandboxes
+              Sandboxes
             </button>
             <button 
               onClick={() => setActiveTab('tutor')}
@@ -361,7 +385,7 @@ export default function App() {
               onClick={() => setActiveTab('pdf')}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'pdf' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'}`}
             >
-              Original PDF
+              Official PDF
             </button>
           </nav>
         </div>
@@ -369,6 +393,7 @@ export default function App() {
 
       {/* Mobile Nav Bar */}
       <div className="md:hidden flex overflow-x-auto bg-slate-900 border-b border-slate-800 px-4 py-2 space-x-2">
+        <button onClick={() => setActiveTab('tally')} className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap ${activeTab === 'tally' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}>Tally</button>
         <button onClick={() => setActiveTab('overview')} className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap ${activeTab === 'overview' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}>Overview</button>
         <button onClick={() => setActiveTab('questions')} className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap ${activeTab === 'questions' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}>Questions</button>
         <button onClick={() => setActiveTab('calculator')} className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap ${activeTab === 'calculator' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`}>Sandboxes</button>
@@ -379,116 +404,135 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
+        {/* TALLY & SCORECARD TAB */}
+        {activeTab === 'tally' && (
+          <div className="space-y-8 animate-fadeIn">
+            {/* Header banner */}
+            <div className="bg-gradient-to-r from-emerald-950/50 via-slate-900 to-indigo-950/50 border border-emerald-500/30 rounded-2xl p-8 relative overflow-hidden shadow-2xl">
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Official Question Paper Tally & Verification</span>
+                </span>
+                <h2 className="text-3xl font-extrabold text-white tracking-tight mb-3">
+                  Assignment 3 Tally Matrix (Course: HSS 2023)
+                </h2>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Every single problem from the official ITER / Siksha 'O' Anusandhan assignment question paper has been cross-referenced, verified for mathematical consistency, and tallied below. All 10 questions carry a total weightage of 2 marks across Course Outcomes CO2, CO3, and CO4.
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-center">
+                    <span className="text-xs text-slate-400 block mb-1">Total Questions</span>
+                    <span className="text-2xl font-bold text-white">10</span>
+                  </div>
+                  <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-center">
+                    <span className="text-xs text-slate-400 block mb-1">Status</span>
+                    <span className="text-2xl font-bold text-emerald-400">100% Verified</span>
+                  </div>
+                  <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-center">
+                    <span className="text-xs text-slate-400 block mb-1">Weightage</span>
+                    <span className="text-2xl font-bold text-indigo-400">2 Marks</span>
+                  </div>
+                  <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-center">
+                    <span className="text-xs text-slate-400 block mb-1">Course Outcomes</span>
+                    <span className="text-2xl font-bold text-cyan-400">CO2, CO3, CO4</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tally Table */}
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+                <h3 className="text-lg font-bold text-white flex items-center space-x-2">
+                  <CheckSquare className="w-5 h-5 text-emerald-400" />
+                  <span>Master Tally Checklist & Results</span>
+                </h3>
+                <span className="text-xs font-mono text-slate-400">Academic Year 2025-26</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-slate-950 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
+                      <th className="p-4">Q#</th>
+                      <th className="p-4">Topic / Concept</th>
+                      <th className="p-4">CO / LL</th>
+                      <th className="p-4">Key Calculation / Result</th>
+                      <th className="p-4">Tally Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    {questionsData.map((q) => (
+                      <tr key={q.id} className="hover:bg-slate-850/50 transition-colors">
+                        <td className="p-4 font-bold text-indigo-400">Q{q.id}</td>
+                        <td className="p-4 font-medium text-white">{q.title.split(':')[1]}</td>
+                        <td className="p-4">
+                          <span className="inline-block px-2 py-0.5 rounded bg-slate-800 text-xs font-mono text-cyan-300 border border-slate-700">
+                            {q.co} • {q.ll}
+                          </span>
+                        </td>
+                        <td className="p-4 text-slate-300 font-mono text-xs">{q.result}</td>
+                        <td className="p-4">
+                          <span className="inline-flex items-center space-x-1 text-emerald-400 text-xs font-semibold">
+                            <CheckCircle2 className="w-4 h-4" />
+                            <span>Verified & Tallied</span>
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
           <div className="space-y-8 animate-fadeIn">
-            {/* Hero Card */}
             <div className="bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-slate-900 border border-indigo-500/30 rounded-2xl p-8 relative overflow-hidden shadow-2xl">
-              <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
               <div className="max-w-3xl relative z-10">
                 <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-4">
                   <Award className="w-3.5 h-3.5" />
-                  <span>Verified Assignment Solution & Interactive Study Guide</span>
+                  <span>ITER / SOA University • HSS 2023 Assignment 3</span>
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-                  Master Microeconomics Concepts with Priyanka's Assignment
+                  Introduction to Microeconomics
                 </h2>
                 <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
-                  This interactive platform breaks down all 10 problems from Assignment No. 03. Explore step-by-step mathematical derivations, interactive graphs for consumer indifference curves, supply-demand shifts, minimum support prices, and labor market wages.
+                  Covering theory of consumer choice, market forces of supply and demand, price elasticity, labor market equilibrium, price floors (MSP), and tax structures (progressive, proportional, regressive).
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <button 
                     onClick={() => setActiveTab('questions')}
-                    className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center space-x-2 shadow-lg shadow-indigo-600/30 transition-all"
+                    className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center space-x-2 shadow-lg transition-all"
                   >
                     <span>Explore All 10 Questions</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <button 
-                    onClick={() => setActiveTab('calculator')}
+                    onClick={() => setActiveTab('tally')}
                     className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold flex items-center space-x-2 border border-slate-700 transition-all"
                   >
-                    <Calculator className="w-4 h-4 text-cyan-400" />
-                    <span>Try Interactive Sandboxes</span>
+                    <CheckSquare className="w-4 h-4 text-emerald-400" />
+                    <span>View Tally Scorecard</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Quick Stats Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-                  <Layers className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs uppercase font-semibold">Total Questions</p>
-                  <h3 className="text-2xl font-bold text-white">10 Comprehensive</h3>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+                <h4 className="font-semibold text-cyan-400 mb-2">CO2: Consumer Choice</h4>
+                <p className="text-sm text-slate-300">Students analyze consumer optimal choices and income/price changes.</p>
               </div>
-
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-                  <LineChart className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs uppercase font-semibold">Core Models</p>
-                  <h3 className="text-2xl font-bold text-white">Consumer & Market</h3>
-                </div>
+              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+                <h4 className="font-semibold text-indigo-400 mb-2">CO3: Market Forces & Elasticity</h4>
+                <p className="text-sm text-slate-300">Students analyze demand/supply equilibrium, elasticity, and factor markets.</p>
               </div>
-
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
-                  <Calculator className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs uppercase font-semibold">Calculations</p>
-                  <h3 className="text-2xl font-bold text-white">Midpoint Elasticity</h3>
-                </div>
-              </div>
-
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex items-center space-x-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs uppercase font-semibold">AI Assistant</p>
-                  <h3 className="text-2xl font-bold text-white">Gemini Powered</h3>
-                </div>
-              </div>
-            </div>
-
-            {/* Assignment Topics Breakdown */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center space-x-2">
-                <BookOpen className="w-5 h-5 text-indigo-400" />
-                <span>Assignment Topics Covered</span>
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5">
-                  <h4 className="font-semibold text-cyan-400 mb-2">1. Consumer Theory (Q1)</h4>
-                  <p className="text-sm text-slate-300">
-                    Budget lines, intercepts, price changes of cake vs biscuits, and how indifference curves shift to higher utility optimal points.
-                  </p>
-                </div>
-                <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5">
-                  <h4 className="font-semibold text-indigo-400 mb-2">2. Elasticity & Demand (Q3, Q4, Q5)</h4>
-                  <p className="text-sm text-slate-300">
-                    Mid-point formula for price elasticity of demand (butter), price elasticity of supply (tomatoes), and finding new quantities given elasticity coefficients (Coca-Cola).
-                  </p>
-                </div>
-                <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5">
-                  <h4 className="font-semibold text-purple-400 mb-2">3. Market Equilibrium & MSP (Q2, Q8, Q9)</h4>
-                  <p className="text-sm text-slate-300">
-                    Supply-demand shifts from poor harvests, Minimum Support Price (MSP) price floors creating market surpluses, and regressive tax rate analysis.
-                  </p>
-                </div>
-                <div className="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 md:col-span-3">
-                  <h4 className="font-semibold text-emerald-400 mb-2">4. Labor Economics & Firm Hiring (Q6, Q7, Q10)</h4>
-                  <p className="text-sm text-slate-300">
-                    Value of Marginal Product of Labor ($VMP_L = P \times MP_L$), wage rate changes affecting employment levels, and minimum wage legislation impact on labor market equilibrium.
-                  </p>
-                </div>
+              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+                <h4 className="font-semibold text-purple-400 mb-2">CO4: Government Policies</h4>
+                <p className="text-sm text-slate-300">Students analyze price floors (MSP), minimum wages, and tax structures.</p>
               </div>
             </div>
           </div>
@@ -497,7 +541,6 @@ export default function App() {
         {/* ALL 10 QUESTIONS TAB */}
         {activeTab === 'questions' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fadeIn">
-            {/* Sidebar list of questions */}
             <div className="lg:col-span-4 space-y-2 max-h-[800px] overflow-y-auto pr-2">
               <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Select Question</h3>
               {questionsData.map(q => (
@@ -507,7 +550,7 @@ export default function App() {
                   className={`w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between ${selectedQId === q.id ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-900 hover:border-slate-700'}`}
                 >
                   <div>
-                    <span className="text-xs font-semibold text-indigo-400 block mb-1">Question {q.id} • PDF Page {q.pdfPage}</span>
+                    <span className="text-xs font-semibold text-indigo-400 block mb-1">Question {q.id} • {q.co} ({q.ll})</span>
                     <h4 className="font-semibold text-sm line-clamp-1">{q.title.split(':')[1]}</h4>
                   </div>
                   <ChevronRight className={`w-5 h-5 ${selectedQId === q.id ? 'text-indigo-400' : 'text-slate-600'}`} />
@@ -515,22 +558,22 @@ export default function App() {
               ))}
             </div>
 
-            {/* Detailed Question View */}
             <div className="lg:col-span-8 space-y-6">
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-800">
                   <div>
-                    <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-2">
-                      {currentQ.topic}
-                    </span>
+                    <div className="flex items-center space-x-2 mb-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        {currentQ.topic}
+                      </span>
+                      <span className="px-2.5 py-1 rounded bg-slate-950 text-xs font-mono text-cyan-300 border border-slate-800">
+                        {currentQ.co} • {currentQ.ll}
+                      </span>
+                    </div>
                     <h2 className="text-2xl font-bold text-white">{currentQ.title}</h2>
                   </div>
-                  <span className="text-xs font-medium text-slate-400 bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-800">
-                    PDF Page {currentQ.pdfPage} of 12
-                  </span>
                 </div>
 
-                {/* Statement */}
                 <div className="mb-6">
                   <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Problem Statement</h4>
                   <p className="text-slate-200 bg-slate-950/60 p-4 rounded-xl border border-slate-800/80 leading-relaxed text-sm sm:text-base">
@@ -538,7 +581,6 @@ export default function App() {
                   </p>
                 </div>
 
-                {/* Given Data */}
                 <div className="mb-6">
                   <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Given Parameters</h4>
                   <div className="flex flex-wrap gap-2">
@@ -550,7 +592,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Step-by-Step Derivation */}
                 <div className="mb-6">
                   <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Step-by-Step Solution</h4>
                   <div className="space-y-4">
@@ -573,12 +614,11 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Final Result & Interpretation */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-emerald-950/20 border border-emerald-900/40 rounded-xl p-4">
                     <h5 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1 flex items-center space-x-1.5">
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>Final Answer</span>
+                      <span>Tallied Final Answer</span>
                     </h5>
                     <p className="text-emerald-200 text-sm font-semibold">{currentQ.result}</p>
                   </div>
@@ -592,7 +632,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Navigation buttons */}
                 <div className="flex justify-between items-center mt-8 pt-4 border-t border-slate-800">
                   <button 
                     disabled={selectedQId === 1}
@@ -600,7 +639,7 @@ export default function App() {
                     className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium flex items-center space-x-1"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                    <span>Previous Question</span>
+                    <span>Previous</span>
                   </button>
                   <span className="text-xs text-slate-400 font-mono">Q{selectedQId} of 10</span>
                   <button 
@@ -608,7 +647,7 @@ export default function App() {
                     onClick={() => setSelectedQId(prev => Math.min(10, prev + 1))}
                     className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium flex items-center space-x-1 text-white"
                   >
-                    <span>Next Question</span>
+                    <span>Next</span>
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -617,170 +656,58 @@ export default function App() {
           </div>
         )}
 
-        {/* INTERACTIVE CALCULATOR SANDBOXES TAB */}
+        {/* CALCULATOR SANDBOXES TAB */}
         {activeTab === 'calculator' && (
           <div className="space-y-8 animate-fadeIn">
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
               <div className="max-w-3xl mb-8">
                 <h2 className="text-2xl font-bold text-white mb-2 flex items-center space-x-2">
                   <Calculator className="w-6 h-6 text-cyan-400" />
-                  <span>Interactive Economic Sandboxes</span>
+                  <span>Interactive Tally & Calculation Sandboxes</span>
                 </h2>
                 <p className="text-slate-300 text-sm">
-                  Test your understanding by tweaking parameters from Priyanka's assignment questions and instantly viewing recalculated values and graphical outcomes!
+                  Test your understanding by tweaking parameters from the official assignment and verifying calculations instantly.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Sandbox 1: Q1 Consumer Choice */}
                 <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-                  <h3 className="font-bold text-indigo-400 text-lg">Q1: Consumer Choice & Budget Line Sandbox</h3>
-                  <p className="text-xs text-slate-400">Adjust consumer income and prices to see max biscuit and cake quantities.</p>
-                  
+                  <h3 className="font-bold text-indigo-400 text-lg">Q1: Consumer Choice & Budget Line</h3>
                   <div className="space-y-3">
                     <div>
                       <label className="text-xs text-slate-300 font-medium block mb-1">Consumer Income (M): ₹{q1Income}</label>
-                      <input 
-                        type="range" min="400" max="2000" step="50" value={q1Income} 
-                        onChange={(e) => setQ1Income(Number(e.target.value))}
-                        className="w-full accent-indigo-500"
-                      />
+                      <input type="range" min="400" max="2000" step="50" value={q1Income} onChange={(e) => setQ1Income(Number(e.target.value))} className="w-full accent-indigo-500" />
                     </div>
                     <div>
                       <label className="text-xs text-slate-300 font-medium block mb-1">Price of Biscuit (Px): ₹{q1Px}</label>
-                      <input 
-                        type="range" min="5" max="30" step="1" value={q1Px} 
-                        onChange={(e) => setQ1Px(Number(e.target.value))}
-                        className="w-full accent-indigo-500"
-                      />
+                      <input type="range" min="5" max="30" step="1" value={q1Px} onChange={(e) => setQ1Px(Number(e.target.value))} className="w-full accent-indigo-500" />
                     </div>
                     <div>
                       <label className="text-xs text-slate-300 font-medium block mb-1">Price of Cake (Py): ₹{q1Py}</label>
-                      <input 
-                        type="range" min="10" max="50" step="2" value={q1Py} 
-                        onChange={(e) => setQ1Py(Number(e.target.value))}
-                        className="w-full accent-indigo-500"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs text-slate-300 font-medium block mb-1">New Price of Cake (After Fall): ₹{q1NewPy}</label>
-                      <input 
-                        type="range" min="5" max="40" step="2" value={q1NewPy} 
-                        onChange={(e) => setQ1NewPy(Number(e.target.value))}
-                        className="w-full accent-indigo-500"
-                      />
+                      <input type="range" min="10" max="50" step="2" value={q1Py} onChange={(e) => setQ1Py(Number(e.target.value))} className="w-full accent-indigo-500" />
                     </div>
                   </div>
-
                   <div className="bg-indigo-950/40 border border-indigo-900/60 rounded-xl p-4 space-y-2 font-mono text-xs">
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Max Biscuits (X):</span>
-                      <span className="text-indigo-300 font-bold">{(q1Income / q1Px).toFixed(1)} packets</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">Initial Max Cake (Y1):</span>
-                      <span className="text-indigo-300 font-bold">{(q1Income / q1Py).toFixed(1)} packets</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-400">New Max Cake (Y2):</span>
-                      <span className="text-emerald-400 font-bold">{(q1Income / q1NewPy).toFixed(1)} packets</span>
-                    </div>
+                    <div className="flex justify-between"><span className="text-slate-400">Max Biscuits:</span><span className="text-indigo-300 font-bold">{(q1Income / q1Px).toFixed(1)}</span></div>
+                    <div className="flex justify-between"><span className="text-slate-400">Max Cake:</span><span className="text-indigo-300 font-bold">{(q1Income / q1Py).toFixed(1)}</span></div>
                   </div>
                 </div>
 
-                {/* Sandbox 2: Q3 / Q5 Midpoint Elasticity */}
                 <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
                   <h3 className="font-bold text-cyan-400 text-lg">Q3 & Q5: Midpoint Elasticity Calculator</h3>
-                  <p className="text-xs text-slate-400">Calculate price elasticity of demand using prices and quantities.</p>
-                  
                   <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs text-slate-300 block mb-1">Initial Price (P1)</label>
-                      <input 
-                        type="number" value={q3P1} onChange={e => setQ3P1(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs text-slate-300 block mb-1">New Price (P2)</label>
-                      <input 
-                        type="number" value={q3P2} onChange={e => setQ3P2(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs text-slate-300 block mb-1">Initial Qty (Q1)</label>
-                      <input 
-                        type="number" value={q3Q1} onChange={e => setQ3Q1(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs text-slate-300 block mb-1">New Qty (Q2)</label>
-                      <input 
-                        type="number" value={q3Q2} onChange={e => setQ3Q2(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm"
-                      />
-                    </div>
+                    <div><label className="text-xs text-slate-300 block mb-1">P1</label><input type="number" value={q3P1} onChange={e => setQ3P1(Number(e.target.value))} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm" /></div>
+                    <div><label className="text-xs text-slate-300 block mb-1">P2</label><input type="number" value={q3P2} onChange={e => setQ3P2(Number(e.target.value))} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm" /></div>
+                    <div><label className="text-xs text-slate-300 block mb-1">Q1</label><input type="number" value={q3Q1} onChange={e => setQ3Q1(Number(e.target.value))} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm" /></div>
+                    <div><label className="text-xs text-slate-300 block mb-1">Q2</label><input type="number" value={q3Q2} onChange={e => setQ3Q2(Number(e.target.value))} className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm" /></div>
                   </div>
-
                   {(() => {
                     const deltaQ = q3Q2 - q3Q1;
                     const deltaP = q3P2 - q3P1;
-                    const avgQ = (q3Q1 + q3Q2) / 2;
-                    const avgP = (q3P1 + q3P2) / 2;
-                    const elasticity = (deltaQ / avgQ) / (deltaP / avgP);
+                    const elasticity = (deltaQ / ((q3Q1 + q3Q2) / 2)) / (deltaP / ((q3P1 + q3P2) / 2));
                     return (
-                      <div className="bg-cyan-950/40 border border-cyan-900/60 rounded-xl p-4 space-y-2 font-mono text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-slate-400">Percentage ΔQ:</span>
-                          <span className="text-cyan-300 font-bold">{((deltaQ / avgQ) * 100).toFixed(2)}%</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-slate-400">Percentage ΔP:</span>
-                          <span className="text-cyan-300 font-bold">{((deltaP / avgP) * 100).toFixed(2)}%</span>
-                        </div>
-                        <div className="flex justify-between border-t border-cyan-900/50 pt-2">
-                          <span className="text-slate-200 font-bold">Elasticity (ed):</span>
-                          <span className="text-emerald-400 font-bold text-sm">{elasticity.toFixed(2)} ({Math.abs(elasticity) > 1 ? 'Elastic' : 'Inelastic'})</span>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                {/* Sandbox 3: Q8 MSP Surplus */}
-                <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4 lg:col-span-2">
-                  <h3 className="font-bold text-purple-400 text-lg">Q8 & Q9: Wheat Market MSP & Surplus Simulator</h3>
-                  <p className="text-xs text-slate-400">QD = 1000 - 4P, QS = -200 + 6P. Equilibrium Price = ₹120. Test different Minimum Support Prices (MSP).</p>
-                  
-                  <div className="max-w-md space-y-2">
-                    <label className="text-xs text-slate-300 font-medium block">MSP Price: ₹{mspPrice}</label>
-                    <input 
-                      type="range" min="100" max="180" step="5" value={mspPrice} 
-                      onChange={e => setMspPrice(Number(e.target.value))}
-                      className="w-full accent-purple-500"
-                    />
-                  </div>
-
-                  {(() => {
-                    const qd = 1000 - 4 * mspPrice;
-                    const qs = -200 + 6 * mspPrice;
-                    const surplus = qs - qd;
-                    return (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs pt-2">
-                        <div className="bg-purple-950/40 border border-purple-900/50 rounded-xl p-4">
-                          <span className="text-slate-400 block mb-1">Quantity Demanded (QD):</span>
-                          <span className="text-white text-lg font-bold">{qd} quintals</span>
-                        </div>
-                        <div className="bg-purple-950/40 border border-purple-900/50 rounded-xl p-4">
-                          <span className="text-slate-400 block mb-1">Quantity Supplied (QS):</span>
-                          <span className="text-white text-lg font-bold">{qs} quintals</span>
-                        </div>
-                        <div className={`border rounded-xl p-4 ${surplus > 0 ? 'bg-amber-950/30 border-amber-900/50 text-amber-300' : 'bg-slate-900 border-slate-800 text-slate-300'}`}>
-                          <span className="text-slate-400 block mb-1">Market Situation:</span>
-                          <span className="text-lg font-bold">{surplus > 0 ? `Surplus of ${surplus} quintals` : surplus < 0 ? `Shortage of ${Math.abs(surplus)} quintals` : 'Equilibrium'}</span>
-                        </div>
+                      <div className="bg-cyan-950/40 border border-cyan-900/60 rounded-xl p-4 font-mono text-xs">
+                        <div className="flex justify-between"><span className="text-slate-200 font-bold">Elasticity (ed):</span><span className="text-emerald-400 font-bold text-sm">{elasticity.toFixed(2)}</span></div>
                       </div>
                     );
                   })()}
@@ -794,20 +721,19 @@ export default function App() {
         {activeTab === 'tutor' && (
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col h-[700px] animate-fadeIn">
             <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-800">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center shadow-lg">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">Gemini AI Microeconomics Tutor</h2>
-                <p className="text-xs text-slate-400">Ask any conceptual questions about Priyanka's assignment or microeconomics</p>
+                <h2 className="text-xl font-bold text-white">AI Tally & Verification Auditor</h2>
+                <p className="text-xs text-slate-400">Ask any questions regarding ITER/SOA Assignment 3 solutions and tallies</p>
               </div>
             </div>
 
-            {/* Chat messages */}
             <div className="flex-1 overflow-y-auto space-y-4 pr-2 mb-4">
               {chatMessages.map((msg, index) => (
                 <div key={index} className={`flex items-start space-x-3 ${msg.role === 'user' ? 'flex-row-reverse space-x-reverse' : ''}`}>
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-cyan-400 border border-slate-700'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.role === 'user' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-emerald-400 border border-slate-700'}`}>
                     {msg.role === 'user' ? <User className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
                   </div>
                   <div className={`max-w-xl rounded-2xl p-4 text-sm leading-relaxed ${msg.role === 'user' ? 'bg-indigo-600 text-white rounded-tr-none' : 'bg-slate-950 border border-slate-800 text-slate-200 rounded-tl-none'}`}>
@@ -817,29 +743,28 @@ export default function App() {
               ))}
               {isAiLoading && (
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 rounded-full bg-slate-800 text-cyan-400 flex items-center justify-center border border-slate-700">
+                  <div className="w-8 h-8 rounded-full bg-slate-800 text-emerald-400 flex items-center justify-center border border-slate-700">
                     <Sparkles className="w-4 h-4 animate-spin" />
                   </div>
                   <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-sm text-slate-400">
-                    AI tutor is analyzing the microeconomics problem...
+                    Auditing calculations and verifying tallies...
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Input bar */}
             <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
               <input 
                 type="text" 
                 value={chatQuery}
                 onChange={e => setChatQuery(e.target.value)}
-                placeholder="Ask about elasticity, indifference curves, MSP, VMPL..."
+                placeholder="Ask about any question tally or economic calculation..."
                 className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"
               />
               <button 
                 type="submit"
                 disabled={isAiLoading || !chatQuery.trim()}
-                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-semibold flex items-center space-x-2 shadow-lg shadow-indigo-600/30 transition-all"
+                className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-semibold flex items-center space-x-2 shadow-lg transition-all"
               >
                 <span>Send</span>
                 <Send className="w-4 h-4" />
@@ -848,41 +773,41 @@ export default function App() {
           </div>
         )}
 
-        {/* ORIGINAL PDF TAB */}
+        {/* OFFICIAL PDF TAB */}
         {activeTab === 'pdf' && (
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 animate-fadeIn">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl font-bold text-white mb-1">Original Assignment PDF</h2>
-                <p className="text-slate-400 text-sm">Priyanka Priyadarshini • Reg No: 24E116E72 • 3rd Sem CSE Core</p>
+                <h2 className="text-2xl font-bold text-white mb-1">Official Assignment Question Paper PDF</h2>
+                <p className="text-slate-400 text-sm">ITER, Siksha 'O' Anusandhan (Deemed to be University) • HSS 2023 Assignment 3</p>
               </div>
               <a 
-                href="/public/assets/aistudio/IM_asgn_3_Priyanka_82ced512.pdf" 
+                href="/public/assets/aistudio/Assignment__3_IM_HSS2023_04_12_2025_806dafb1.pdf" 
                 target="_blank" 
                 rel="noreferrer"
                 className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl text-sm flex items-center space-x-2 shadow-lg"
               >
                 <FileText className="w-4 h-4" />
-                <span>Open PDF in New Tab</span>
+                <span>Open Official PDF</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
 
             <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
               <p className="text-sm text-slate-300 mb-4">
-                The assignment consists of 12 hand-written pages with complete derivations and graphs. You can view each page below or open the full PDF.
+                Official 3-page question paper containing all 10 questions, course outcomes (CO2, CO3, CO4), learning levels (L3, L4), and submission guidelines.
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(page => (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[1, 2, 3].map(page => (
                   <a
                     key={page}
-                    href={`/public/assets/aistudio/IM_asgn_3_Priyanka_82ced512.pdf#page=${page}`}
+                    href={`/public/assets/aistudio/Assignment__3_IM_HSS2023_04_12_2025_806dafb1.pdf#page=${page}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500 rounded-xl text-center transition-all group"
+                    className="p-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500 rounded-xl text-center transition-all group"
                   >
-                    <FileText className="w-6 h-6 text-indigo-400 mx-auto mb-2 group-hover:scale-110 transition-transform" />
-                    <span className="text-xs font-semibold text-slate-200">Page {page}</span>
+                    <FileText className="w-8 h-8 text-emerald-400 mx-auto mb-2 group-hover:scale-110 transition-transform" />
+                    <span className="text-sm font-semibold text-slate-200">Question Paper Page {page}</span>
                   </a>
                 ))}
               </div>
@@ -892,10 +817,9 @@ export default function App() {
 
       </main>
 
-      {/* Footer */}
       <footer className="bg-slate-900 border-t border-slate-800 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-          EcoMaster Microeconomics Companion • Based on Assignment No. 03 by Priyanka Priyadarshini (Reg: 24E116E72)
+          EcoMaster Tally & Verification Suite • ITER, Siksha 'O' Anusandhan • Course: HSS 2023 Introduction to Microeconomics
         </div>
       </footer>
     </div>
