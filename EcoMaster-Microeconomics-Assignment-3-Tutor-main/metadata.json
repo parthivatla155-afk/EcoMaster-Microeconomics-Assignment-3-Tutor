@@ -1,0 +1,6 @@
+{
+  "name": "EcoMaster: Microeconomics Assignment 3 Tutor",
+  "description": "Interactive study guide and solver for Microeconomics Assignment 3 (Consumer Choice, Market Equilibrium, Elasticity, Labor Markets, MSP, and Tax Structures)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
